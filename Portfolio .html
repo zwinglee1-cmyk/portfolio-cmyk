@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manassé Kabongo — Génie Civil & Travaux Publics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:     #111111;
+    --ink2:    #444444;
+    --ink3:    #888888;
+    --bone:    #F7F5F2;
+    --white:   #FFFFFF;
+    --gold:    #C9A84C;
+    --gold2:   #E8C97A;
+    --rule:    #E2DDD8;
+    --card-bg: #FAFAF8;
+    --radius:  12px;
+    --ease:    cubic-bezier(.22,1,.36,1);
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ───────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 64px;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--rule);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.07); }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: .8rem; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink2);
+    text-decoration: none; transition: color .2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 100%;
+    height: 1.5px; background: var(--gold);
+    transition: right .3s var(--ease);
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { right: 0; }
+
+  .nav-cta {
+    font-size: .75rem; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--white) !important;
+    background: var(--ink); padding: .5rem 1.2rem; border-radius: 100px;
+    text-decoration: none; transition: background .2s, transform .2s;
+  }
+  .nav-cta:hover { background: var(--gold) !important; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--ink); display: block; transition: .3s; }
+
+  /* ─── HERO ──────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding-top: 64px;
+  }
+
+  .hero-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6vw 5vw 6vw 8vw;
+  }
+
+  .hero-eyebrow {
+    font-size: .72rem; font-weight: 600; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp .8s var(--ease) .2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    opacity: 0; animation: fadeUp .9s var(--ease) .35s forwards;
+  }
+  .hero-name em { display: block; font-style: italic; font-weight: 400; color: var(--gold); }
+
+  .hero-title {
+    margin-top: 1.5rem;
+    font-size: 1rem; font-weight: 400; color: var(--ink2);
+    max-width: 380px; line-height: 1.7;
+    opacity: 0; animation: fadeUp .9s var(--ease) .5s forwards;
+  }
+
+  .hero-divider {
+    width: 48px; height: 1.5px; background: var(--gold);
+    margin: 2rem 0;
+    opacity: 0; animation: expand .8s var(--ease) .65s forwards;
+    transform-origin: left;
+  }
+
+  .hero-hook {
+    font-size: 1.05rem; color: var(--ink); max-width: 400px; line-height: 1.7;
+    opacity: 0; animation: fadeUp .9s var(--ease) .75s forwards;
+  }
+
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem;
+    opacity: 0; animation: fadeUp .9s var(--ease) .9s forwards;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .8rem; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; text-decoration: none;
+    padding: .85rem 1.8rem; border-radius: 100px;
+    transition: transform .25s var(--ease), box-shadow .25s;
+    cursor: pointer; border: none;
+  }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,.35); }
+  .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .hero-visual {
+    position: relative; overflow: hidden;
+    background: var(--bone);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Blueprint SVG hero illustration */
+  .blueprint-wrap {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 4rem 3rem;
+    opacity: 0; animation: fadeIn 1.2s var(--ease) .4s forwards;
+  }
+
+  .stats-pill {
+    position: absolute; bottom: 3rem; left: -2rem;
+    background: var(--white); padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 32px rgba(0,0,0,.1);
+    display: flex; gap: 2rem;
+    opacity: 0; animation: slideRight .9s var(--ease) 1s forwards;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif; font-size: 1.8rem;
+    font-weight: 700; color: var(--ink); line-height: 1;
+  }
+  .stat-label { font-size: .68rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); margin-top: .2rem; }
+
+  /* ─── SECTIONS SHARED ────────────────────── */
+  section { padding: 7rem 8vw; }
+  section:nth-child(even) { background: var(--bone); }
+
+  .section-eyebrow {
+    font-size: .7rem; font-weight: 600; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: .75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; line-height: 1.15; letter-spacing: -.02em;
+    max-width: 600px;
+  }
+  .section-subtitle {
+    font-size: 1rem; color: var(--ink2); max-width: 520px;
+    margin-top: 1rem; line-height: 1.7;
+  }
+  .section-header { margin-bottom: 4rem; }
+
+  /* ─── ABOUT ──────────────────────────────── */
+  #about .inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-portrait {
+    position: relative;
+  }
+  .portrait-placeholder {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #e8e4dc 0%, #d4cfc6 100%);
+    border-radius: 20px; display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .portrait-placeholder svg { opacity: .18; width: 55%; }
+  .portrait-tag {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    background: var(--gold); color: #fff;
+    padding: 1rem 1.5rem; border-radius: var(--radius);
+    font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    box-shadow: 0 8px 24px rgba(201,168,76,.4);
+  }
+
+  .about-content {}
+  .about-lead {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.25rem; color: var(--ink); line-height: 1.6;
+    margin-bottom: 1.5rem; border-left: 3px solid var(--gold); padding-left: 1.25rem;
+  }
+  .about-body { font-size: .95rem; color: var(--ink2); line-height: 1.8; }
+
+  .about-chips {
+    display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem;
+  }
+  .chip {
+    font-size: .72rem; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink);
+    background: var(--white); border: 1.5px solid var(--rule);
+    padding: .4rem .9rem; border-radius: 100px;
+    transition: border-color .2s, color .2s;
+  }
+  .chip:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── SKILLS ─────────────────────────────── */
+  #skills .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+  }
+  .skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(0,0,0,.09);
+    border-color: var(--gold2);
+  }
+  .skill-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--bone); display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1.25rem;
+  }
+  .skill-cat {
+    font-size: .68rem; font-weight: 600; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: .5rem;
+  }
+  .skill-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .skill-tag {
+    font-size: .7rem; font-weight: 500;
+    background: var(--bone); color: var(--ink2);
+    padding: .3rem .7rem; border-radius: 6px;
+  }
+
+  /* ─── PROJECTS ───────────────────────────── */
+  #projects .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+  .project-card {
+    background: var(--white); border: 1px solid var(--rule);
+    border-radius: 16px; overflow: hidden;
+    transition: transform .35s var(--ease), box-shadow .35s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 32px 64px rgba(0,0,0,.12);
+  }
+  .project-thumb {
+    width: 100%; aspect-ratio: 16/9;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .project-thumb-inner {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .project-thumb svg { width: 100%; height: 100%; opacity: .12; }
+  .project-thumb-icon {
+    position: relative; z-index: 1;
+    font-size: 2.8rem;
+  }
+  .project-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; }
+  .project-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: .75rem;
+  }
+  .project-sem {
+    font-size: .65rem; font-weight: 700; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .project-bc {
+    font-size: .65rem; font-weight: 600; color: var(--ink3);
+    background: var(--bone); padding: .2rem .6rem; border-radius: 4px;
+  }
+  .project-card h3 { font-size: 1rem; font-weight: 600; line-height: 1.35; margin-bottom: .6rem; }
+  .project-desc { font-size: .88rem; color: var(--ink2); line-height: 1.7; flex: 1; }
+  .project-tools {
+    display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.25rem;
+  }
+  .project-tool {
+    font-size: .68rem; font-weight: 600;
+    background: var(--bone); color: var(--ink2);
+    padding: .28rem .65rem; border-radius: 5px;
+  }
+  .project-result {
+    margin-top: 1rem; padding: .75rem 1rem;
+    background: linear-gradient(135deg, rgba(201,168,76,.08), rgba(232,201,122,.12));
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    font-size: .8rem; color: var(--ink); line-height: 1.5;
+  }
+
+  /* ─── TIMELINE ───────────────────────────── */
+  #formation .timeline, #experiences .timeline { position: relative; padding-left: 2rem; }
+  #formation .timeline::before, #experiences .timeline::before {
+    content: ''; position: absolute; left: 0; top: .5rem; bottom: .5rem;
+    width: 1.5px; background: var(--rule);
+  }
+  .timeline-item {
+    position: relative; padding: 0 0 3rem 2.5rem;
+  }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -2.3rem; top: .4rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--white); border: 2px solid var(--gold);
+    box-shadow: 0 0 0 4px rgba(201,168,76,.15);
+    transition: box-shadow .2s;
+  }
+  .timeline-item:hover::before { box-shadow: 0 0 0 6px rgba(201,168,76,.25); }
+  .timeline-date {
+    font-size: .72rem; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: .4rem;
+  }
+  .timeline-item h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: .25rem; }
+  .timeline-org {
+    font-size: .85rem; color: var(--ink3); margin-bottom: .75rem;
+  }
+  .timeline-body { font-size: .88rem; color: var(--ink2); line-height: 1.7; }
+  .timeline-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .75rem; }
+  .tl-tag {
+    font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+    padding: .25rem .6rem; border-radius: 4px;
+    background: var(--bone); color: var(--ink2);
+  }
+
+  /* ─── CONTACT ────────────────────────────── */
+  #contact .contact-inner {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start;
+  }
+  .contact-info {}
+  .contact-info h2 { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+  .contact-info p { color: var(--ink2); line-height: 1.7; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: .75rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: .75rem;
+    font-size: .9rem; color: var(--ink); text-decoration: none;
+    padding: .9rem 1.2rem; border-radius: var(--radius);
+    border: 1px solid var(--rule); background: var(--white);
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .contact-link:hover {
+    border-color: var(--gold); transform: translateX(4px);
+    box-shadow: 0 4px 16px rgba(201,168,76,.15);
+  }
+  .contact-link-icon { font-size: 1.1rem; }
+  .contact-link-label { font-weight: 500; }
+  .contact-link-sub { font-size: .78rem; color: var(--ink3); margin-top: .1rem; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-field { display: flex; flex-direction: column; gap: .4rem; }
+  .form-field label { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
+  .form-field input, .form-field textarea, .form-field select {
+    font-family: inherit; font-size: .9rem; color: var(--ink);
+    background: var(--white); border: 1.5px solid var(--rule);
+    border-radius: 8px; padding: .8rem 1rem;
+    outline: none; transition: border-color .2s, box-shadow .2s;
+    resize: none;
+  }
+  .form-field input:focus, .form-field textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,.15);
+  }
+  .form-field textarea { min-height: 130px; }
+  .form-submit {
+    align-self: flex-start;
+    padding: .9rem 2.4rem;
+  }
+
+  /* ─── FOOTER ─────────────────────────────── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,.5);
+    padding: 3rem 8vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #fff; font-weight: 700;
+  }
+  .footer-logo span { color: var(--gold); }
+  footer p { font-size: .78rem; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: .75rem; color: rgba(255,255,255,.45); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ─── SCROLL REVEAL ──────────────────────── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* ─── ANIMATIONS ─────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes expand {
+    from { opacity: 0; transform: scaleX(0); }
+    to   { opacity: 1; transform: scaleX(1); }
+  }
+  @keyframes slideRight {
+    from { opacity: 0; transform: translateX(-30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ─── RESPONSIVE ─────────────────────────── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .hero-text { padding: 3rem 6vw 4rem; }
+    #about .inner { grid-template-columns: 1fr; gap: 3rem; }
+    #contact .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 5rem 5vw; }
+    .stats-pill { display: none; }
+  }
+
+  /* mobile menu */
+  .mobile-menu {
+    display: none; position: fixed; top: 64px; left: 0; right: 0;
+    background: var(--white); border-bottom: 1px solid var(--rule);
+    padding: 1.5rem 5vw; flex-direction: column; gap: 1rem; z-index: 99;
+    box-shadow: 0 8px 32px rgba(0,0,0,.08);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: .9rem; font-weight: 500; color: var(--ink);
+    text-decoration: none; padding: .5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* competence blocks colors */
+  .bc1 { background: linear-gradient(135deg, #e8f4f8, #d0eaf5); }
+  .bc2 { background: linear-gradient(135deg, #f0ede8, #e5dfd5); }
+  .bc3 { background: linear-gradient(135deg, #e8f0e8, #d5e5d5); }
+  .bc4 { background: linear-gradient(135deg, #f5ede8, #f0e0d5); }
+  .bc5 { background: linear-gradient(135deg, #ede8f5, #e0d5f0); }
+
+  /* scroll progress */
+  #progress {
+    position: fixed; top: 64px; left: 0; height: 2.5px;
+    background: var(--gold); z-index: 101;
+    width: 0%; transition: width .1s linear;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">MK<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#experiences">Expériences</a></li>
+    <li><a href="#contact" class="nav-cta">Me contacter</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">À propos</a>
+  <a href="#skills" onclick="closeMenu()">Compétences</a>
+  <a href="#projects" onclick="closeMenu()">Projets</a>
+  <a href="#formation" onclick="closeMenu()">Formation</a>
+  <a href="#experiences" onclick="closeMenu()">Expériences</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">B.U.T. GCCD — Parcours Travaux Publics · IUT de Nîmes</div>
+    <h1 class="hero-name">
+      Manassé<br>
+      <em>Kabongo Nzengu</em>
+    </h1>
+    <p class="hero-title">Étudiant en Génie Civil & Construction Durable</p>
+    <div class="hero-divider"></div>
+    <p class="hero-hook">Conception, dimensionnement et organisation de chantier — une formation axée sur la rigueur technique et les enjeux des infrastructures de demain.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+      <a href="#contact" class="btn btn-outline">Me contacter</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="blueprint-wrap">
+      <!-- Blueprint / structural SVG illustration -->
+      <svg viewBox="0 0 460 500" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:420px;width:100%;">
+        <!-- Background grid -->
+        <defs>
+          <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#C9A84C" stroke-width="0.3" opacity="0.3"/>
+          </pattern>
+        </defs>
+        <rect width="460" height="500" fill="url(#grid)"/>
+
+        <!-- Bridge / infrastructure drawing -->
+        <!-- Main span -->
+        <line x1="60" y1="280" x2="400" y2="280" stroke="#C9A84C" stroke-width="2.5"/>
+        <!-- Deck -->
+        <rect x="60" y="270" width="340" height="20" rx="2" fill="none" stroke="#111" stroke-width="1.5"/>
+        <!-- Left tower -->
+        <rect x="100" y="160" width="18" height="130" fill="none" stroke="#111" stroke-width="1.5"/>
+        <!-- Right tower -->
+        <rect x="342" y="160" width="18" height="130" fill="none" stroke="#111" stroke-width="1.5"/>
+        <!-- Cables left -->
+        <line x1="109" y1="170" x2="70" y2="280" stroke="#C9A84C" stroke-width="1.2"/>
+        <line x1="109" y1="170" x2="130" y2="280" stroke="#C9A84C" stroke-width="1.2"/>
+        <line x1="109" y1="170" x2="170" y2="280" stroke="#C9A84C" stroke-width="1.2"/>
+        <line x1="109" y1="170" x2="210" y2="280" stroke="#C9A84C" stroke-width="1.2"/>
+        <!-- Cables right -->
+        <line x1="351" y1="170" x2="390" y2="280" stroke="#C9A84C" stroke-width="1.2"/>
+        <line x1="351" y1="170" x2="330" y2="280" stroke="#C9A84C" stroke-width="1.2"/>
+        <line x1="351" y1="170" x2="290" y2="280" stroke="#C9A84C" stroke-width="1.2"/>
+        <line x1="351" y1="170" x2="250" y2="280" stroke="#C9A84C" stroke-width="1.2"/>
+        <!-- Foundations -->
+        <rect x="80" y="290" width="60" height="30" fill="none" stroke="#111" stroke-width="1.5"/>
+        <rect x="320" y="290" width="60" height="30" fill="none" stroke="#111" stroke-width="1.5"/>
+        <!-- Piles -->
+        <line x1="100" y1="320" x2="100" y2="360" stroke="#111" stroke-width="2"/>
+        <line x1="120" y1="320" x2="120" y2="370" stroke="#111" stroke-width="2"/>
+        <line x1="140" y1="320" x2="140" y2="360" stroke="#111" stroke-width="2"/>
+        <line x1="340" y1="320" x2="340" y2="360" stroke="#111" stroke-width="2"/>
+        <line x1="360" y1="320" x2="360" y2="370" stroke="#111" stroke-width="2"/>
+        <line x1="380" y1="320" x2="380" y2="360" stroke="#111" stroke-width="2"/>
+        <!-- Ground line -->
+        <line x1="40" y1="375" x2="420" y2="375" stroke="#111" stroke-width="1.5"/>
+        <!-- Dim arrows -->
+        <line x1="60" y1="410" x2="400" y2="410" stroke="#444" stroke-width="0.8"/>
+        <line x1="60" y1="405" x2="60" y2="415" stroke="#444" stroke-width="0.8"/>
+        <line x1="400" y1="405" x2="400" y2="415" stroke="#444" stroke-width="0.8"/>
+        <text x="230" y="425" font-family="monospace" font-size="10" fill="#666" text-anchor="middle">L = 34.00 m</text>
+        <!-- Height annotation -->
+        <line x1="30" y1="160" x2="30" y2="280" stroke="#444" stroke-width="0.8"/>
+        <text x="20" y="225" font-family="monospace" font-size="9" fill="#666" text-anchor="middle" transform="rotate(-90,20,225)">H = 12.00 m</text>
+        <!-- Title block -->
+        <rect x="290" y="30" width="150" height="80" fill="none" stroke="#C9A84C" stroke-width="1"/>
+        <line x1="290" y1="50" x2="440" y2="50" stroke="#C9A84C" stroke-width="0.8"/>
+        <text x="365" y="44" font-family="monospace" font-size="8" fill="#C9A84C" text-anchor="middle" font-weight="bold">PROJET BC2</text>
+        <text x="365" y="64" font-family="monospace" font-size="7" fill="#666" text-anchor="middle">OUVRAGE D'ART</text>
+        <text x="365" y="76" font-family="monospace" font-size="7" fill="#666" text-anchor="middle">RN 106 / GARD</text>
+        <text x="365" y="88" font-family="monospace" font-size="7" fill="#666" text-anchor="middle">S4 — 2025/2026</text>
+        <!-- Small section view -->
+        <rect x="20" y="30" width="90" height="90" fill="none" stroke="#C9A84C" stroke-width="1"/>
+        <text x="65" y="44" font-family="monospace" font-size="7" fill="#C9A84C" text-anchor="middle">SECTION T</text>
+        <line x1="20" y1="48" x2="110" y2="48" stroke="#C9A84C" stroke-width="0.5"/>
+        <rect x="40" y="60" width="50" height="8" fill="none" stroke="#111" stroke-width="1"/>
+        <rect x="50" y="68" width="8" height="35" fill="none" stroke="#111" stroke-width="1"/>
+        <rect x="72" y="68" width="8" height="35" fill="none" stroke="#111" stroke-width="1"/>
+        <line x1="30" y1="103" x2="100" y2="103" stroke="#444" stroke-width="0.8"/>
+        <text x="65" y="113" font-family="monospace" font-size="7" fill="#666" text-anchor="middle">b = 1.20 m</text>
+        <!-- Cross-section beam detail -->
+        <text x="165" y="380" font-family="monospace" font-size="8" fill="#888" text-anchor="middle">Fondations sur pieux Ø500</text>
+        <text x="160" y="250" font-family="monospace" font-size="8" fill="#888" text-anchor="middle">Pylône BA</text>
+        <text x="230" y="265" font-family="monospace" font-size="8" fill="#888" text-anchor="middle">Tablier précontraint</text>
+        <!-- Axes lines -->
+        <line x1="109" y1="130" x2="109" y2="155" stroke="#C9A84C" stroke-width="0.8" stroke-dasharray="3,3"/>
+        <line x1="351" y1="130" x2="351" y2="155" stroke="#C9A84C" stroke-width="0.8" stroke-dasharray="3,3"/>
+        <!-- reinforcement lines on deck -->
+        <line x1="80" y1="274" x2="380" y2="274" stroke="#888" stroke-width="0.5" stroke-dasharray="4,4"/>
+        <line x1="80" y1="284" x2="380" y2="284" stroke="#888" stroke-width="0.5" stroke-dasharray="4,4"/>
+      </svg>
+    </div>
+
+    <div class="stats-pill">
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Blocs de<br>compétences</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">10</div>
+        <div class="stat-label">Projets<br>réalisés</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Stages en<br>entreprise</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner">
+    <div class="about-portrait reveal">
+      <div class="portrait-placeholder">
+        <!-- Person silhouette SVG -->
+        <svg viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="45" r="28" fill="#C9A84C"/>
+          <path d="M10 155 C10 110 110 110 110 155" fill="#C9A84C"/>
+        </svg>
+      </div>
+      <div class="portrait-tag">
+        BUT GCCD · S4<br>Travaux Publics
+      </div>
+    </div>
+
+    <div class="about-content">
+      <div class="section-eyebrow reveal">À propos</div>
+      <h2 class="section-title reveal reveal-delay-1">Ingénieur civil<br><em style="font-family:'Playfair Display',serif;font-style:italic;color:var(--gold)">en devenir</em></h2>
+      <p class="about-lead reveal reveal-delay-2">
+        Rigueur technique, curiosité intellectuelle et sens des responsabilités sur le terrain.
+      </p>
+      <p class="about-body reveal reveal-delay-2">
+        Actuellement en deuxième année de B.U.T. GCCD au parcours Travaux Publics à l'IUT de Nîmes, je développe une expertise progressive dans la conception d'infrastructures, le dimensionnement d'ouvrages et la gestion de chantier. Mon parcours combine études théoriques solides — Eurocode, béton armé, charpente métallique — et expériences terrain en entreprise.
+      </p>
+      <p class="about-body reveal reveal-delay-3" style="margin-top:.75rem;">
+        Passionné par les ouvrages d'art, les travaux publics et les enjeux environnementaux de la construction durable, j'aspire à contribuer à des projets d'infrastructure significatifs pour le développement des territoires.
+      </p>
+      <div class="about-chips reveal reveal-delay-3">
+        <span class="chip">Béton armé</span>
+        <span class="chip">Travaux publics</span>
+        <span class="chip">Eurocode</span>
+        <span class="chip">BIM</span>
+        <span class="chip">Topographie</span>
+        <span class="chip">Gestion de chantier</span>
+        <span class="chip">Construction durable</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <div class="section-eyebrow reveal">Compétences</div>
+    <h2 class="section-title reveal reveal-delay-1">Outils &amp; savoir-faire</h2>
+    <p class="section-subtitle reveal reveal-delay-2">Un ensemble de compétences techniques et transversales développées au fil de la formation et des stages.</p>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🏗️</div>
+      <div class="skill-cat">Génie civil</div>
+      <h3>Calcul de structures</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Béton armé</span>
+        <span class="skill-tag">Charpente métal</span>
+        <span class="skill-tag">Eurocode 0/1/2/5</span>
+        <span class="skill-tag">RDM</span>
+        <span class="skill-tag">Fondations</span>
+        <span class="skill-tag">Ouvrages d'art</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-icon">💻</div>
+      <div class="skill-cat">Logiciels techniques</div>
+      <h3>Modélisation & calcul</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">AutoCAD</span>
+        <span class="skill-tag">RFEM 6</span>
+        <span class="skill-tag">SCIA</span>
+        <span class="skill-tag">RDM6</span>
+        <span class="skill-tag">Autopiste</span>
+        <span class="skill-tag">Cocon BIM</span>
+        <span class="skill-tag">Revit</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-icon">🛣️</div>
+      <div class="skill-cat">Travaux publics</div>
+      <h3>Infrastructures & terrain</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Topographie</span>
+        <span class="skill-tag">Tachéomètre</span>
+        <span class="skill-tag">Tracé routier</span>
+        <span class="skill-tag">Terrassement</span>
+        <span class="skill-tag">Chaussée</span>
+        <span class="skill-tag">Signalisation</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-3">
+      <div class="skill-icon">🌿</div>
+      <div class="skill-cat">Environnement</div>
+      <h3>Construction durable</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">ACV matériaux</span>
+        <span class="skill-tag">Base INIES</span>
+        <span class="skill-tag">PEMD</span>
+        <span class="skill-tag">Réhabilitation</span>
+        <span class="skill-tag">RE 2020</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📋</div>
+      <div class="skill-cat">Gestion de chantier</div>
+      <h3>Organisation & prévention</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">PPSPS</span>
+        <span class="skill-tag">PIC</span>
+        <span class="skill-tag">Planning</span>
+        <span class="skill-tag">Budget chantier</span>
+        <span class="skill-tag">Coffrage</span>
+        <span class="skill-tag">DTU / Normes</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-icon">🌍</div>
+      <div class="skill-cat">Langues & soft skills</div>
+      <h3>Communication & travail d'équipe</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Français (natif)</span>
+        <span class="skill-tag">Anglais (B1+)</span>
+        <span class="skill-tag">Rigueur</span>
+        <span class="skill-tag">Esprit d'analyse</span>
+        <span class="skill-tag">Travail en équipe</span>
+        <span class="skill-tag">Adaptabilité</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <div class="section-eyebrow reveal">Projets académiques</div>
+    <h2 class="section-title reveal reveal-delay-1">Traces &amp; réalisations</h2>
+    <p class="section-subtitle reveal reveal-delay-2">Sélection de travaux réalisés en SAÉ et en stage, organisés par blocs de compétences.</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- BC1 — Enveloppe ALSH Villefort -->
+    <div class="project-card reveal">
+      <div class="project-thumb bc1">
+        <div class="project-thumb-inner">
+          <svg viewBox="0 0 400 225" fill="none"><rect width="400" height="225" fill="currentColor"/><rect x="50" y="60" width="300" height="120" fill="none" stroke="white" stroke-width="1" opacity="0.3"/><line x1="50" y1="60" x2="200" y2="20" stroke="white" stroke-width="1" opacity="0.3"/><line x1="350" y1="60" x2="200" y2="20" stroke="white" stroke-width="1" opacity="0.3"/></svg>
+        </div>
+        <div class="project-thumb-icon">🏠</div>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-sem">S3</span>
+          <span class="project-bc">BC1 — AC21.01</span>
+        </div>
+        <h3>Enveloppe ALSH Villefort — Plans d'exécution ossature bois</h3>
+        <p class="project-desc">Étude de l'enveloppe d'un accueil de loisirs en surélévation sur bâtiment existant. Réalisation des plans d'EXE pour murs à ossature bois, comparaison de solutions constructives pour la toiture et les parements.</p>
+        <div class="project-tools">
+          <span class="project-tool">AutoCAD</span>
+          <span class="project-tool">NF DTU 31.2</span>
+          <span class="project-tool">Normes AFNOR</span>
+        </div>
+        <div class="project-result">📐 Plans de calepinage et coupes d'angle conformes aux exigences constructives de surélévation bois.</div>
+      </div>
+    </div>
+
+    <!-- BC1 — ACV Cocon BIM -->
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-thumb bc2">
+        <div class="project-thumb-inner">
+          <svg viewBox="0 0 400 225" fill="none"><rect width="400" height="225" fill="currentColor"/><circle cx="200" cy="112" r="80" fill="none" stroke="white" stroke-width="1" opacity="0.3"/></svg>
+        </div>
+        <div class="project-thumb-icon">🌿</div>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-sem">S3</span>
+          <span class="project-bc">BC1 — AC21.01 (ACV)</span>
+        </div>
+        <h3>Analyse de cycle de vie — Optimisation de parois</h3>
+        <p class="project-desc">Évaluation des impacts environnementaux d'une paroi de référence via Cocon BIM. Proposition d'une variante optimisée en modifiant les matériaux de mur, plancher bas, toiture et dalle terrasse.</p>
+        <div class="project-tools">
+          <span class="project-tool">Cocon BIM</span>
+          <span class="project-tool">Base INIES</span>
+        </div>
+        <div class="project-result">♻️ Réduction mesurée des indicateurs environnementaux sur plusieurs catégories d'impact.</div>
+      </div>
+    </div>
+
+    <!-- BC2 — AutoCAD Pieux -->
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-thumb bc3">
+        <div class="project-thumb-inner">
+          <svg viewBox="0 0 400 225" fill="none"><rect width="400" height="225" fill="currentColor"/><circle cx="150" cy="90" r="15" fill="none" stroke="white" stroke-width="1" opacity="0.4"/><circle cx="250" cy="90" r="15" fill="none" stroke="white" stroke-width="1" opacity="0.4"/><circle cx="200" cy="140" r="15" fill="none" stroke="white" stroke-width="1" opacity="0.4"/></svg>
+        </div>
+        <div class="project-thumb-icon">📌</div>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-sem">S4</span>
+          <span class="project-bc">BC2 — AC22.02</span>
+        </div>
+        <h3>Plan d'implantation de pieux — AutoCAD</h3>
+        <p class="project-desc">Production d'un plan d'implantation de pieux depuis un fond de plan et des données d'étude de sol. Paramétrage du fichier, création de blocs annotatifs et dynamiques, implantation selon axes et échelle réglementaires.</p>
+        <div class="project-tools">
+          <span class="project-tool">AutoCAD</span>
+          <span class="project-tool">Étude de sol</span>
+        </div>
+        <div class="project-result">📋 Plan conforme aux exigences bureau de calcul avec blocs dynamiques paramétriques.</div>
+      </div>
+    </div>
+
+    <!-- BC2 — Tachéomètre -->
+    <div class="project-card reveal">
+      <div class="project-thumb bc4">
+        <div class="project-thumb-inner">
+          <svg viewBox="0 0 400 225" fill="none"><rect width="400" height="225" fill="currentColor"/><line x1="200" y1="20" x2="50" y2="200" stroke="white" stroke-width="1" opacity="0.3"/><line x1="200" y1="20" x2="350" y2="200" stroke="white" stroke-width="1" opacity="0.3"/></svg>
+        </div>
+        <div class="project-thumb-icon">🔭</div>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-sem">S3</span>
+          <span class="project-bc">BC2 — AC22.02</span>
+        </div>
+        <h3>Implantation topographique — Raccordement circulaire</h3>
+        <p class="project-desc">Lever topographique de points de référence au tachéomètre, calcul des éléments géométriques d'un raccordement circulaire, détermination des coordonnées d'implantation et mise en place terrain.</p>
+        <div class="project-tools">
+          <span class="project-tool">Tachéomètre</span>
+          <span class="project-tool">Calcul géométrique</span>
+        </div>
+        <div class="project-result">📍 Implantation terrain réalisée avec précision sur tracé réel.</div>
+      </div>
+    </div>
+
+    <!-- BC2 — Contournement Le Faouët -->
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-thumb bc5">
+        <div class="project-thumb-inner">
+          <svg viewBox="0 0 400 225" fill="none"><rect width="400" height="225" fill="currentColor"/><path d="M30 180 Q 150 80 250 120 Q 320 150 380 60" fill="none" stroke="white" stroke-width="2" opacity="0.4"/></svg>
+        </div>
+        <div class="project-thumb-icon">🛣️</div>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-sem">S4</span>
+          <span class="project-bc">BC2 — AC22.02/03</span>
+        </div>
+        <h3>Contournement du bourg de Le Faouët — Tracé routier</h3>
+        <p class="project-desc">Conception d'un tracé routier de contournement : analyse des contraintes de site, géométrie routière avec Autopiste, profils en travers, dimensionnement de chaussée, vérification gel-dégel, quantification des terrassements.</p>
+        <div class="project-tools">
+          <span class="project-tool">Autopiste</span>
+          <span class="project-tool">GTR/SETRA</span>
+          <span class="project-tool">Données trafic</span>
+        </div>
+        <div class="project-result">🗺️ Tracé optimisé intégrant sécurité, fluidité, riverains et environnement.</div>
+      </div>
+    </div>
+
+    <!-- BC3 — Béton armé Eurocode 2 -->
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-thumb bc1">
+        <div class="project-thumb-inner">
+          <svg viewBox="0 0 400 225" fill="none"><rect width="400" height="225" fill="currentColor"/><rect x="60" y="80" width="280" height="80" fill="none" stroke="white" stroke-width="1" opacity="0.3"/><line x1="80" y1="100" x2="320" y2="100" stroke="white" stroke-width="0.8" opacity="0.2"/></svg>
+        </div>
+        <div class="project-thumb-icon">🔩</div>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-sem">S3</span>
+          <span class="project-bc">BC3 — AC23.02</span>
+        </div>
+        <h3>Dimensionnement poutre en béton armé — Eurocode 2</h3>
+        <p class="project-desc">Modélisation et dimensionnement de la poutre LB1 d'un bâtiment multi-niveaux : charges et combinaisons selon EC2, armatures longitudinales et transversales, vérification ELS/ELU, enrobage, effort tranchant.</p>
+        <div class="project-tools">
+          <span class="project-tool">RDM6</span>
+          <span class="project-tool">Eurocode 2</span>
+          <span class="project-tool">Tableau armatures</span>
+        </div>
+        <div class="project-result">✅ Solution de ferraillage conforme EC2 avec vérification états limites.</div>
+      </div>
+    </div>
+
+    <!-- BC3 — RFEM6 charpente bois -->
+    <div class="project-card reveal">
+      <div class="project-thumb bc3">
+        <div class="project-thumb-inner">
+          <svg viewBox="0 0 400 225" fill="none"><rect width="400" height="225" fill="currentColor"/><polygon points="200,30 60,180 340,180" fill="none" stroke="white" stroke-width="1" opacity="0.3"/></svg>
+        </div>
+        <div class="project-thumb-icon">🌲</div>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-sem">S3</span>
+          <span class="project-bc">BC3 — AC23.02</span>
+        </div>
+        <h3>Modélisation structure bois sous RFEM 6</h3>
+        <p class="project-desc">Modélisation numérique d'une structure sous RFEM 6 : application des charges permanentes, climatiques et d'exploitation selon Eurocodes 0/1/5, analyse des barres critiques, ajustement des sections.</p>
+        <div class="project-tools">
+          <span class="project-tool">RFEM 6 Dlubal</span>
+          <span class="project-tool">Eurocode 0/1/5</span>
+        </div>
+        <div class="project-result">📊 Sections finales vérifiées, comportement global optimisé.</div>
+      </div>
+    </div>
+
+    <!-- BC4 — Coffrage & PPSPS -->
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-thumb bc4">
+        <div class="project-thumb-inner">
+          <svg viewBox="0 0 400 225" fill="none"><rect width="400" height="225" fill="currentColor"/><rect x="80" y="70" width="240" height="100" fill="none" stroke="white" stroke-width="1" opacity="0.3"/><rect x="100" y="90" width="80" height="60" fill="none" stroke="white" stroke-width="0.8" opacity="0.2"/></svg>
+        </div>
+        <div class="project-thumb-icon">📐</div>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-sem">S3</span>
+          <span class="project-bc">BC4 — AC24.02</span>
+        </div>
+        <h3>Coffrage plancher haut RDC &amp; poutre console</h3>
+        <p class="project-desc">Étude du coffrage d'éléments horizontaux BA : mode opératoire, choix du système de coffrage, calcul des quantités, estimation budget heures, rédaction du PPSPS pour les phases de travaux.</p>
+        <div class="project-tools">
+          <span class="project-tool">AutoCAD</span>
+          <span class="project-tool">DCE projet</span>
+          <span class="project-tool">PPSPS</span>
+        </div>
+        <div class="project-result">📁 Dossier d'exécution complet avec mode opératoire et plan de prévention.</div>
+      </div>
+    </div>
+
+    <!-- BC5 — PEMD & IQOA -->
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-thumb bc5">
+        <div class="project-thumb-inner">
+          <svg viewBox="0 0 400 225" fill="none"><rect width="400" height="225" fill="currentColor"/><path d="M60 160 L130 90 L200 120 L270 70 L340 100" fill="none" stroke="white" stroke-width="1.5" opacity="0.4"/></svg>
+        </div>
+        <div class="project-thumb-icon">🔍</div>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-sem">S4</span>
+          <span class="project-bc">BC5 — AC25.02</span>
+        </div>
+        <h3>Diagnostic PEMD &amp; méthode IQOA — Ouvrage d'art OA43</h3>
+        <p class="project-desc">Diagnostic PEMD réglementaire d'un bâtiment (> 1000 m²) : inventaire matériaux, grille PEMD, voies de gestion des déchets. Puis visite de l'OA43 (RN106), relevé des désordres sur culée, pile et tablier, classification IQOA.</p>
+        <div class="project-tools">
+          <span class="project-tool">Grille PEMD</span>
+          <span class="project-tool">IQOA</span>
+          <span class="project-tool">DEMOCLES</span>
+        </div>
+        <div class="project-result">🏛️ Rapport de pathologies + propositions de réparations ciblées selon gravité.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="formation">
+  <div class="section-header">
+    <div class="section-eyebrow reveal">Parcours académique</div>
+    <h2 class="section-title reveal reveal-delay-1">Formation</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2024 — 2026</div>
+      <h3>B.U.T. Génie Civil & Construction Durable</h3>
+      <p class="timeline-org">IUT de Nîmes · Parcours Travaux Publics</p>
+      <p class="timeline-body">Deuxième année (S3–S4) du Bachelor Universitaire de Technologie GCCD. Formation couvrant les blocs de compétences BC1 à BC5 : conception technique, dimensionnement, topographie, organisation de chantier et suivi d'ouvrages. Alternance entre enseignements théoriques, SAÉ professionnalisantes et stages en entreprise.</p>
+      <div class="timeline-tags">
+        <span class="tl-tag">Groupe D03</span>
+        <span class="tl-tag">Travaux Publics</span>
+        <span class="tl-tag">SAÉ 3.1 / 4.x</span>
+      </div>
+    </div>
+    <div class="timeline-item reveal reveal-delay-1">
+      <div class="timeline-date">2022 — 2024</div>
+      <h3>B.U.T. GCCD — Semestres S1 & S2</h3>
+      <p class="timeline-org">IUT de Nîmes</p>
+      <p class="timeline-body">Première année du B.U.T. GCCD : fondamentaux du génie civil, mathématiques appliquées, résistance des matériaux, dessin technique et premiers projets de construction.</p>
+      <div class="timeline-tags">
+        <span class="tl-tag">S1 – S2</span>
+        <span class="tl-tag">Tronc commun GCCD</span>
+      </div>
+    </div>
+    <div class="timeline-item reveal reveal-delay-2">
+      <div class="timeline-date">2022</div>
+      <h3>Baccalauréat Général</h3>
+      <p class="timeline-org">Spécialités Sciences de l'Ingénieur & Mathématiques</p>
+      <p class="timeline-body">Obtention du baccalauréat avec spécialités techniques orientant vers les études d'ingénierie.</p>
+      <div class="timeline-tags">
+        <span class="tl-tag">Bac général</span>
+        <span class="tl-tag">Sciences de l'Ingénieur</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section id="experiences">
+  <div class="section-header">
+    <div class="section-eyebrow reveal">Expériences professionnelles</div>
+    <h2 class="section-title reveal reveal-delay-1">Stages & terrain</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Mai – Juin 2026 · 6 semaines</div>
+      <h3>Assistant Conducteur de Travaux</h3>
+      <p class="timeline-org">ESR Braja-Vesigne · Nîmes — Équipement routier & signalisation</p>
+      <p class="timeline-body">Stage en maîtrise d'œuvre : préparation de devis après réception des marchés, constitution des documents administratifs préalables au chantier, demandes d'autorisation d'intervention sur l'espace public pour chantiers municipaux, visites de chantier et suivi d'exécution des travaux de signalisation et aménagement routier.</p>
+      <div class="timeline-tags">
+        <span class="tl-tag">Conduite de travaux</span>
+        <span class="tl-tag">Devis</span>
+        <span class="tl-tag">Signalisation routière</span>
+        <span class="tl-tag">Espace public</span>
+      </div>
+    </div>
+    <div class="timeline-item reveal reveal-delay-1">
+      <div class="timeline-date">Jan. – Fév. 2025 · 4 semaines</div>
+      <h3>Ouvrier en Maçonnerie Générale</h3>
+      <p class="timeline-org">M. Construction · Nîmes — Maçonnerie & Gros œuvre</p>
+      <p class="timeline-body">Immersion terrain sur chantiers à Junas, Congénies et Sommières. Participation aux travaux de fondation et gros œuvre : coffrage, décoffrage, coulage béton, pose d'armatures, préparation des longrines, pose de poutres et prédalles. Découverte de l'organisation opérationnelle de chantier, des consignes de sécurité et des contraintes environnementales.</p>
+      <div class="timeline-tags">
+        <span class="tl-tag">Gros œuvre</span>
+        <span class="tl-tag">Coffrage</span>
+        <span class="tl-tag">Béton armé</span>
+        <span class="tl-tag">Sécurité chantier</span>
+        <span class="tl-tag">Fondations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <div class="section-eyebrow">Contact</div>
+      <h2>Travaillons<br><em style="font-family:'Playfair Display',serif;font-style:italic;color:var(--gold)">ensemble</em></h2>
+      <p>Disponible pour des opportunités de stage, d'alternance ou pour échanger sur des projets dans le domaine du génie civil et des travaux publics.</p>
+      <div class="contact-links">
+        <a href="mailto:manasse.kabongo@iut-nimes.fr" class="contact-link">
+          <span class="contact-link-icon">✉️</span>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-sub">manasse.kabongo@iut-nimes.fr</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com" target="_blank" class="contact-link">
+          <span class="contact-link-icon">💼</span>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-sub">Manassé Kabongo Nzengu</div>
+          </div>
+        </a>
+        <a href="https://iut-nimes.fr" target="_blank" class="contact-link">
+          <span class="contact-link-icon">🏛️</span>
+          <div>
+            <div class="contact-link-label">IUT de Nîmes</div>
+            <div class="contact-link-sub">BUT GCCD — Travaux Publics</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form reveal reveal-delay-1">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Prénom</label>
+          <input type="text" placeholder="Jean">
+        </div>
+        <div class="form-field">
+          <label>Nom</label>
+          <input type="text" placeholder="Dupont">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Email</label>
+        <input type="email" placeholder="jean.dupont@entreprise.fr">
+      </div>
+      <div class="form-field">
+        <label>Objet</label>
+        <input type="text" placeholder="Opportunité de stage / Collaboration">
+      </div>
+      <div class="form-field">
+        <label>Message</label>
+        <textarea placeholder="Bonjour Manassé, je vous contacte au sujet de..."></textarea>
+      </div>
+      <button class="btn btn-primary form-submit">Envoyer le message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MK<span>.</span></div>
+  <p>© 2025–2026 Manassé Kabongo Nzengu · Portfolio B.U.T. GCCD</p>
+  <div class="footer-links">
+    <a href="#hero">Haut de page</a>
+    <a href="#projects">Projets</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress bar
+  const progress = document.getElementById('progress');
+  const nav = document.getElementById('nav');
+
+  window.addEventListener('scroll', () => {
+    const scroll = window.scrollY;
+    const max = document.body.scrollHeight - window.innerHeight;
+    progress.style.width = (scroll / max * 100) + '%';
+    nav.classList.toggle('scrolled', scroll > 20);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id], #hero');
+  const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.style.color = '');
+        const id = e.target.id;
+        const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+        if (link) link.style.color = 'var(--gold)';
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => sectionObserver.observe(s));
+</script>
+</body>
+</html>
